@@ -1,0 +1,1067 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --font-family: 'Poppins', sans-serif;
+            
+            /* Light Mode */
+            --bg-gradient: linear-gradient(135deg, #6b48ff, #00ddeb);
+            --container-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #333;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --button-bg: #6b48ff;
+            --button-hover-bg: #5c3de6;
+            --button-text-color: #fff;
+            --progress-bar-bg: #e0e0e0;
+            --progress-bar-fill: #6b48ff;
+            --level-indicator-inactive: #ccc;
+            --level-indicator-active: #6b48ff;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --disabled-option-bg: #f0f0f0;
+            --disabled-option-text: #aaa;
+            --modal-bg: rgba(0, 0, 0, 0.6);
+        }
+
+        body.dark-mode {
+            /* Dark Mode */
+            --bg-gradient: linear-gradient(135deg, #2c3e50, #4b79a1);
+            --container-bg: rgba(44, 62, 80, 0.9);
+            --text-color: #ecf0f1;
+            --header-bg: rgba(44, 62, 80, 0.85);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --button-bg: #00ddeb;
+            --button-hover-bg: #00b7c3;
+            --button-text-color: #2c3e50;
+            --progress-bar-bg: #555;
+            --progress-bar-fill: #00ddeb;
+            --level-indicator-active: #00ddeb;
+            --disabled-option-bg: #3a536b;
+            --disabled-option-text: #95a5a6;
+        }
+
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-attachment: fixed;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+
+        .site-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--button-bg);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--text-color);
+            border-radius: 50px;
+            cursor: pointer;
+            padding: 0.5rem;
+            width: 50px;
+            height: 28px;
+            position: relative;
+            transition: border-color 0.3s;
+        }
+
+        .theme-toggle .icon {
+            position: absolute;
+            top: 50%;
+            left: 4px;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background-color: var(--text-color);
+            border-radius: 50%;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        body.dark-mode .theme-toggle .icon {
+            left: 26px;
+        }
+
+        /* Main Content & Containers */
+        main {
+            padding: 2rem 5%;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: var(--container-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px var(--shadow-color);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+        
+        .start-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .start-screen p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--button-bg);
+            color: var(--button-text-color);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--button-hover-bg);
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Quiz Interface */
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .level-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .level-dot {
+            width: 15px;
+            height: 15px;
+            background-color: var(--level-indicator-inactive);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .level-dot.active {
+            background-color: var(--level-indicator-active);
+        }
+        
+        .level-dot.completed {
+            background-color: var(--correct-color);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: var(--progress-bar-bg);
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            background-color: var(--progress-bar-fill);
+            border-radius: 5px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        #question-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            min-height: 80px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            background: var(--container-bg);
+            border: 2px solid var(--level-indicator-inactive);
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            text-align: left;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: var(--button-bg);
+            transform: translateY(-3px);
+        }
+        
+        .option:focus-visible {
+            outline: 2px solid var(--button-bg);
+            outline-offset: 2px;
+        }
+
+        .option.correct {
+            background-color: var(--correct-color);
+            border-color: var(--correct-color);
+            color: white;
+        }
+
+        .option.incorrect {
+            background-color: var(--incorrect-color);
+            border-color: var(--incorrect-color);
+            color: white;
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            background-color: var(--disabled-option-bg);
+            color: var(--disabled-option-text);
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+        
+        #hint-btn {
+            background: none;
+            border: 2px solid var(--button-bg);
+            color: var(--button-bg);
+        }
+        
+        #hint-btn:hover {
+            background: var(--button-bg);
+            color: var(--button-text-color);
+        }
+
+        .score-popup {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .score-popup.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .score-popup.correct { background-color: var(--correct-color); }
+        .score-popup.incorrect { background-color: var(--incorrect-color); }
+
+        /* Results Screen */
+        #results-container h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-summary {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .score-summary p {
+            font-size: 1.2rem;
+        }
+
+        .score-summary span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        #incorrect-answers-list {
+            margin-top: 1.5rem;
+        }
+
+        #incorrect-answers-list h3 {
+            margin-bottom: 1rem;
+        }
+
+        #incorrect-answers-list ul {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        #incorrect-answers-list li {
+            background: var(--progress-bar-bg);
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        #incorrect-answers-list strong {
+            color: var(--incorrect-color);
+        }
+        
+        #incorrect-answers-list .correct-answer {
+            color: var(--correct-color);
+        }
+        
+        #restart-btn {
+            display: block;
+            width: 50%;
+            margin: 2rem auto 0;
+        }
+        
+        /* Hint Modal */
+        #hint-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-bg);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        #hint-modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--container-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        #hint-modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+        }
+        
+        #close-hint-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        /* Policy Sections */
+        .policy-section {
+            padding-top: 60px; /* Offset for sticky header */
+            margin-top: -60px;
+        }
+
+        .policy-section .container h2 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .policy-section .container p, .policy-section .container li {
+            margin-bottom: 1rem;
+        }
+        
+        .policy-section .container ul {
+            padding-left: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .site-header h1 {
+                font-size: 1.2rem;
+            }
+            .nav-list {
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            .site-header {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 5%;
+            }
+            .nav-list {
+                gap: 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            main {
+                padding: 1rem 3%;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+
+            #question-text {
+                font-size: 1.2rem;
+                min-height: 60px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .option {
+                padding: 0.8rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            #restart-btn {
+                width: 80%;
+            }
+
+            .score-summary span {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>General Knowledge Quiz</h1>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#quiz" class="nav-link">Home</a></li>
+                <li><a href="#privacy" class="nav-link">Privacy</a></li>
+                <li><a href="#terms" class="nav-link">Terms</a></li>
+                <li><a href="#refund" class="nav-link">Refund</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" aria-label="Toggle light and dark mode">
+            <div class="icon"></div>
+        </button>
+    </header>
+
+    <main id="quiz">
+        <div id="start-screen" class="container">
+            <h2>Welcome to the Quiz!</h2>
+            <p>Test your general knowledge across 5 levels of increasing difficulty. You have 15 seconds for each question. Good luck!</p>
+            <button id="start-btn" class="btn">Start Quiz</button>
+        </div>
+
+        <div id="quiz-container" class="container hidden">
+            <div class="info-bar">
+                <div id="level-display">Level: 1</div>
+                <div id="question-counter">Question: 1/10</div>
+                <div id="score-display">Score: 0</div>
+            </div>
+            
+            <div class="level-indicators">
+                <div class="level-dot active" data-level="1"></div>
+                <div class="level-dot" data-level="2"></div>
+                <div class="level-dot" data-level="3"></div>
+                <div class="level-dot" data-level="4"></div>
+                <div class="level-dot" data-level="5"></div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="timer-bar"></div>
+            </div>
+            
+            <h2 id="question-text">Question text goes here...</h2>
+            
+            <div class="options-grid" id="options-grid">
+                <!-- Options will be generated by JS -->
+            </div>
+
+            <div class="quiz-footer">
+                <button id="hint-btn" class="btn">Get Hint (-5 pts)</button>
+                <button id="next-btn" class="btn hidden">Next</button>
+            </div>
+        </div>
+
+        <div id="results-container" class="container hidden">
+            <h2>Quiz Completed!</h2>
+            <div class="score-summary">
+                <div>
+                    <p>Final Score</p>
+                    <span id="final-score">0</span>
+                </div>
+                <div>
+                    <p>High Score</p>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+            <div id="incorrect-answers-list">
+                <h3>Review Your Answers:</h3>
+                <ul><!-- Incorrect answers will be listed here --></ul>
+            </div>
+            <button id="restart-btn" class="btn">Restart Quiz</button>
+        </div>
+
+        <div id="hint-modal" class="hidden">
+            <div class="modal-content">
+                <button id="close-hint-btn" aria-label="Close hint">&times;</button>
+                <h3>Hint</h3>
+                <p id="hint-text"></p>
+            </div>
+        </div>
+        
+        <div id="score-popup" class="score-popup"></div>
+    </main>
+
+    <section id="privacy" class="policy-section">
+        <div class="container">
+            <h2>Privacy Policy</h2>
+            <p>Your privacy is important to us. This policy outlines how we handle your information in the General Knowledge Quiz Game.</p>
+            <ul>
+                <li><strong>Data Collection:</strong> We do not collect any personal identification information. The entire quiz runs in your browser.</li>
+                <li><strong>LocalStorage:</strong> We use your browser's `localStorage` to save your high score and theme preference (light/dark mode). This data is stored only on your device and is not transmitted to our servers.</li>
+                <li><strong>Contact:</strong> If you have any questions about our privacy policy, you can contact us at: <a href="mailto:support@quizwebsite.com">support@quizwebsite.com</a>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="terms" class="policy-section">
+        <div class="container">
+            <h2>Terms of Service</h2>
+            <p>By using this Quiz Game, you agree to the following terms and conditions:</p>
+            <ul>
+                <li><strong>Usage License:</strong> This quiz is provided for your personal, non-commercial use only.</li>
+                <li><strong>Restrictions:</strong> You are not permitted to copy, modify, distribute, sell, or lease any part of our quiz, nor may you reverse engineer or attempt to extract the source code.</li>
+                <li><strong>Content Disclaimer:</strong> The questions and answers are provided for entertainment and educational purposes. While we strive for accuracy, we cannot guarantee that all information is correct or up-to-date.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="refund" class="policy-section">
+        <div class="container">
+            <h2>Refund Policy</h2>
+            <p>Our policy regarding refunds is straightforward:</p>
+            <ul>
+                <li><strong>Free Service:</strong> The General Knowledge Quiz Game is currently a free-to-use service. As no payment is required, there are no refunds applicable.</li>
+                <li><strong>Future Premium Features:</strong> In the event we introduce paid premium features in the future, any purchases made will be eligible for a full refund within a 30-day period from the date of purchase, no questions asked. The policy will be updated accordingly at that time.</li>
+            </ul>
+        </div>
+    </section>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const questions = [
+            // Level 1: Easy
+            { level: 1, question: "Which planet is known as the Red Planet?", options: ["Earth", "Mars", "Jupiter", "Venus"], answer: "Mars", hint: "It's the fourth planet from the Sun." },
+            { level: 1, question: "What is the capital of France?", options: ["London", "Berlin", "Madrid", "Paris"], answer: "Paris", hint: "Home to the Eiffel Tower." },
+            { level: 1, question: "What is H2O commonly known as?", options: ["Salt", "Sugar", "Water", "Oxygen"], answer: "Water", hint: "It's essential for life." },
+            { level: 1, question: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"], answer: "William Shakespeare", hint: "A famous playwright from Stratford-upon-Avon." },
+            { level: 1, question: "What is the largest mammal in the world?", options: ["Elephant", "Blue Whale", "Giraffe", "Great White Shark"], answer: "Blue Whale", hint: "It lives in the ocean." },
+            { level: 1, question: "How many continents are there?", options: ["5", "6", "7", "8"], answer: "7", hint: "One starts with 'A' and ends with 'sia'." },
+            { level: 1, question: "What color is a banana when it's ripe?", options: ["Red", "Blue", "Green", "Yellow"], answer: "Yellow", hint: "A favorite food of minions." },
+            { level: 1, question: "What do bees produce?", options: ["Milk", "Honey", "Silk", "Wool"], answer: "Honey", hint: "A sweet, golden liquid." },
+            { level: 1, question: "In which country are the pyramids of Giza located?", options: ["Greece", "Mexico", "Egypt", "Italy"], answer: "Egypt", hint: "A country in North Africa." },
+            { level: 1, question: "What is the main currency of the United States?", options: ["Euro", "Pound", "Yen", "Dollar"], answer: "Dollar", hint: "It features presidents on its notes." },
+            
+            // Level 2: Moderate
+            { level: 2, question: "What is the currency of Japan?", options: ["Won", "Yuan", "Yen", "Baht"], answer: "Yen", hint: "Its symbol is ¥." },
+            { level: 2, question: "Who painted the Mona Lisa?", options: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"], answer: "Leonardo da Vinci", hint: "An Italian Renaissance polymath." },
+            { level: 2, question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"], answer: "Diamond", hint: "Often used in engagement rings." },
+            { level: 2, question: "Which element has the chemical symbol 'O'?", options: ["Gold", "Oxygen", "Osmium", "Oganesson"], answer: "Oxygen", hint: "We need it to breathe." },
+            { level: 2, question: "What is the largest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: "Pacific", hint: "It borders the west coast of the Americas." },
+            { level: 2, question: "In what year did the Titanic sink?", options: ["1905", "1912", "1918", "1923"], answer: "1912", hint: "It happened in the early 20th century, a few years before WWI." },
+            { level: 2, question: "Who was the first person to walk on the moon?", options: ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "Michael Collins"], answer: "Neil Armstrong", hint: "His famous quote includes 'one giant leap for mankind'." },
+            { level: 2, question: "What is the capital of Australia?", options: ["Sydney", "Melbourne", "Canberra", "Perth"], answer: "Canberra", hint: "It's not the most populous city in the country." },
+            { level: 2, question: "Which country is famous for its tulips and windmills?", options: ["Belgium", "Germany", "Denmark", "Netherlands"], answer: "Netherlands", hint: "Also known as Holland." },
+            { level: 2, question: "What is the main ingredient in guacamole?", options: ["Tomato", "Avocado", "Onion", "Lime"], answer: "Avocado", hint: "A green, pear-shaped fruit." },
+
+            // Level 3: Intermediate
+            { level: 3, question: "What is the speed of light?", options: ["300,000 km/s", "150,000 km/s", "500,000 km/s", "1,000,000 km/s"], answer: "300,000 km/s", hint: "It's the universe's ultimate speed limit." },
+            { level: 3, question: "Who wrote '1984'?", options: ["Aldous Huxley", "George Orwell", "Ray Bradbury", "J.R.R. Tolkien"], answer: "George Orwell", hint: "The author also wrote 'Animal Farm'." },
+            { level: 3, question: "What is the most abundant gas in Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Argon", "Nitrogen"], answer: "Nitrogen", hint: "It makes up about 78% of the air." },
+            { level: 3, question: "Which composer was deaf for the last part of his life?", options: ["Mozart", "Bach", "Beethoven", "Chopin"], answer: "Beethoven", hint: "Famous for his 9th Symphony." },
+            { level: 3, question: "What does 'CPU' stand for?", options: ["Central Processing Unit", "Computer Personal Unit", "Central Power Unit", "Core Processing Unit"], answer: "Central Processing Unit", hint: "It's often called the 'brain' of the computer." },
+            { level: 3, question: "In which year did World War II end?", options: ["1943", "1945", "1947", "1950"], answer: "1945", hint: "The same year the United Nations was formed." },
+            { level: 3, question: "What is the capital of Canada?", options: ["Toronto", "Vancouver", "Montreal", "Ottawa"], answer: "Ottawa", hint: "Located in the province of Ontario." },
+            { level: 3, question: "Who discovered penicillin?", options: ["Marie Curie", "Louis Pasteur", "Alexander Fleming", "Robert Koch"], answer: "Alexander Fleming", hint: "A Scottish physician and microbiologist." },
+            { level: 3, question: "What is the powerhouse of the cell?", options: ["Nucleus", "Ribosome", "Mitochondrion", "Cell Membrane"], answer: "Mitochondrion", hint: "It generates most of the cell's supply of ATP." },
+            { level: 3, question: "Which planet is closest to the sun?", options: ["Venus", "Mars", "Mercury", "Earth"], answer: "Mercury", hint: "The smallest planet in our Solar System." },
+            
+            // Level 4: Hard
+            { level: 4, question: "Who discovered the neutron?", options: ["James Chadwick", "J.J. Thomson", "Ernest Rutherford", "Niels Bohr"], answer: "James Chadwick", hint: "A British physicist who was awarded the Nobel Prize in Physics in 1935." },
+            { level: 4, question: "In what year was the first iPhone released?", options: ["2005", "2007", "2008", "2010"], answer: "2007", hint: "It was introduced by Steve Jobs at the Macworld Conference." },
+            { level: 4, question: "What is the longest river in the world?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], answer: "Nile", hint: "Historically considered the longest, though the Amazon is a close contender depending on the measurement." },
+            { level: 4, question: "What is the capital of Brazil?", options: ["Rio de Janeiro", "São Paulo", "Salvador", "Brasília"], answer: "Brasília", hint: "A planned city that became the capital in 1960." },
+            { level: 4, question: "Which artist cut off a part of his own ear?", options: ["Pablo Picasso", "Salvador Dalí", "Vincent van Gogh", "Claude Monet"], answer: "Vincent van Gogh", hint: "A Dutch Post-Impressionist painter." },
+            { level: 4, question: "What is the boiling point of water in Kelvin?", options: ["100 K", "273.15 K", "373.15 K", "0 K"], answer: "373.15 K", hint: "0°C is 273.15 K. Water boils at 100°C." },
+            { level: 4, question: "What is the Dunning-Kruger effect?", options: ["A memory bias", "A cognitive bias of illusory superiority", "A form of auditory illusion", "A market trend theory"], answer: "A cognitive bias of illusory superiority", hint: "Incompetent people tend to overestimate their skill level." },
+            { level: 4, question: "Who was the Roman god of war?", options: ["Jupiter", "Apollo", "Mars", "Neptune"], answer: "Mars", hint: "His Greek counterpart is Ares." },
+            { level: 4, question: "What is 'cynophobia'?", options: ["Fear of cats", "Fear of spiders", "Fear of dogs", "Fear of heights"], answer: "Fear of dogs", hint: "Related to the canines." },
+            { level: 4, question: "What is the main component of natural gas?", options: ["Ethane", "Propane", "Butane", "Methane"], answer: "Methane", hint: "Its chemical formula is CH4." },
+            
+            // Level 5: Very Hard
+            { level: 5, question: "What is the name of the 'supercontinent' that existed 200 million years ago?", options: ["Gondwana", "Laurasia", "Pangaea", "Rodinia"], answer: "Pangaea", hint: "It means 'all lands' in Greek." },
+            { level: 5, question: "Which Shakespeare play features the character Iago?", options: ["Hamlet", "Macbeth", "Othello", "King Lear"], answer: "Othello", hint: "This character is the play's main antagonist." },
+        
+            { level: 5, question: "What is the Schwarzschild radius?", options: ["The radius of a black hole's event horizon", "The radius of an electron's orbit", "The maximum radius of a neutron star", "The radius of the observable universe"], answer: "The radius of a black hole's event horizon", hint: "Named after a German astronomer, it's the point of no return." },
+            { level: 5, question: "In computer science, what is the 'halting problem'?", options: ["A problem of network latency", "The problem of a computer freezing", "The problem of determining if a program will finish running", "A problem with CPU overheating"], answer: "The problem of determining if a program will finish running", hint: "Alan Turing proved it to be undecidable." },
+            { level: 5, question: "Which chemical element is named after the creator of the periodic table?", options: ["Curium", "Einsteinium", "Mendelevium", "Nobelium"], answer: "Mendelevium", hint: "Its atomic number is 101." },
+            { level: 5, question: "Who was the first Holy Roman Emperor?", options: ["Julius Caesar", "Augustus", "Constantine the Great", "Charlemagne"], answer: "Charlemagne", hint: "Crowned by Pope Leo III on Christmas Day, 800 AD." },
+            { level: 5, question: "The philosophical concept 'tabula rasa' means...?", options: ["I think, therefore I am", "The die is cast", "Blank slate", "Seize the day"], answer: "Blank slate", hint: "Associated with John Locke, it suggests individuals are born without built-in mental content." },
+            { level: 5, question: "What is the only country that is also a continent?", options: ["Greenland", "India", "Australia", "Antarctica"], answer: "Australia", hint: "It's a country, a continent, and an island." },
+            { level: 5, question: "In Gödel's Incompleteness Theorems, what is shown to be impossible?", options: ["To square a circle", "To find a complete and consistent set of axioms for all of mathematics", "To travel faster than light", "To prove P=NP"], answer: "To find a complete and consistent set of axioms for all of mathematics", hint: "A fundamental limit of formal axiomatic systems." },
+            { level: 5, question: "The Carrington Event of 1859 is the largest documented instance of what?", options: ["A volcanic eruption", "An earthquake", "A solar storm", "A meteor impact"], answer: "A solar storm", hint: "It caused telegraph systems all over Europe and North America to fail." }
+        ];
+
+        // DOM Elements
+        const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const themeToggleBtn = document.querySelector('.theme-toggle');
+        
+        const startScreen = document.getElementById('start-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        
+        const questionText = document.getElementById('question-text');
+        const optionsGrid = document.getElementById('options-grid');
+        const questionCounterDisplay = document.getElementById('question-counter');
+        const scoreDisplay = document.getElementById('score-display');
+        const levelDisplay = document.getElementById('level-display');
+        const levelDots = document.querySelectorAll('.level-dot');
+        const timerBar = document.getElementById('timer-bar');
+        
+        const finalScoreDisplay = document.getElementById('final-score');
+        const highScoreDisplay = document.getElementById('high-score');
+        const incorrectAnswersList = document.querySelector('#incorrect-answers-list ul');
+        
+        const hintModal = document.getElementById('hint-modal');
+        const hintText = document.getElementById('hint-text');
+        const closeHintBtn = document.getElementById('close-hint-btn');
+        const scorePopup = document.getElementById('score-popup');
+
+        // State Variables
+        let currentLevel = 1;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let highScore = 0;
+        let timer;
+        let timeLeft;
+        let levelQuestions = [];
+        let incorrectAnswers = [];
+
+        // --- CORE FUNCTIONS ---
+
+        /**
+         * Initializes the quiz, loads high score and theme, sets up event listeners.
+         */
+        function init() {
+            // Load high score from localStorage
+            try {
+                highScore = parseInt(localStorage.getItem('quizHighScore')) || 0;
+                highScoreDisplay.textContent = highScore;
+            } catch (e) {
+                console.error("Could not access localStorage: ", e);
+                highScore = 0;
+            }
+
+            // Load theme from localStorage
+            try {
+                const savedTheme = localStorage.getItem('quizTheme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                }
+            } catch(e) {
+                console.error("Could not access localStorage for theme: ", e);
+            }
+
+            // Event Listeners
+            startBtn.addEventListener('click', startGame);
+            restartBtn.addEventListener('click', restartQuiz);
+            nextBtn.addEventListener('click', nextQuestion);
+            hintBtn.addEventListener('click', showHint);
+            closeHintBtn.addEventListener('click', () => hintModal.classList.remove('show'));
+            themeToggleBtn.addEventListener('click', toggleTheme);
+        }
+
+        /**
+         * Starts the game by showing the quiz container and starting the first level.
+         */
+        function startGame() {
+            startScreen.classList.add('hidden');
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            score = 0;
+            currentLevel = 1;
+            incorrectAnswers = [];
+            startLevel(currentLevel);
+        }
+        
+        /**
+         * Resets state and restarts the quiz from level 1.
+         */
+        function restartQuiz() {
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            score = 0;
+            currentLevel = 1;
+            incorrectAnswers = [];
+            levelDots.forEach(dot => {
+                dot.classList.remove('completed');
+                dot.classList.remove('active');
+            });
+            startLevel(currentLevel);
+        }
+        
+        /**
+         * Sets up a new level by filtering, shuffling, and loading the first question.
+         * @param {number} level - The level number to start.
+         */
+        function startLevel(level) {
+            currentLevel = level;
+            currentQuestionIndex = 0;
+            
+            // Validate and filter questions for the current level
+            levelQuestions = questions.filter(q => q.level === currentLevel && validateQuestion(q));
+            if (levelQuestions.length === 0) {
+                console.error(`No valid questions found for level ${currentLevel}`);
+                showResults();
+                return;
+            }
+            
+            shuffleArray(levelQuestions);
+            
+            updateLevelIndicators();
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        /**
+         * Loads the current question and options onto the screen.
+         */
+        function loadQuestion() {
+            resetState();
+            const currentQuestion = levelQuestions[currentQuestionIndex];
+            
+            questionText.textContent = currentQuestion.question;
+            questionCounterDisplay.textContent = `Question: ${currentQuestionIndex + 1}/${levelQuestions.length}`;
+            levelDisplay.textContent = `Level: ${currentLevel}`;
+            
+            optionsGrid.innerHTML = '';
+            currentQuestion.options.forEach(optionText => {
+                const button = document.createElement('button');
+                button.textContent = optionText;
+                button.classList.add('option');
+                button.setAttribute('role', 'button');
+                button.setAttribute('aria-label', `Select option: ${optionText}`);
+                button.addEventListener('click', () => selectOption(button, currentQuestion));
+                optionsGrid.appendChild(button);
+            });
+            
+            startTimer();
+        }
+        
+        /**
+         * Handles the user's selection of an answer.
+         * @param {HTMLElement} selectedButton - The button element that was clicked.
+         * @param {object} currentQuestion - The current question object.
+         */
+        function selectOption(selectedButton, currentQuestion) {
+            clearInterval(timer);
+            Array.from(optionsGrid.children).forEach(button => {
+                button.disabled = true; // Disable all options
+                if (button.textContent === currentQuestion.answer) {
+                    button.classList.add('correct');
+                }
+            });
+
+            if (selectedButton.textContent === currentQuestion.answer) {
+                score += 10;
+                showScorePopup('+10', 'correct');
+            } else {
+                selectedButton.classList.add('incorrect');
+                incorrectAnswers.push({
+                    question: currentQuestion.question,
+                    yourAnswer: selectedButton.textContent,
+                    correctAnswer: currentQuestion.answer
+                });
+                showScorePopup('Incorrect', 'incorrect');
+            }
+            
+            updateScoreDisplay();
+            nextBtn.classList.remove('hidden');
+        }
+
+        /**
+         * Moves to the next question or next level, or shows results.
+         */
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < levelQuestions.length) {
+                loadQuestion();
+            } else {
+                // Level complete
+                levelDots[currentLevel - 1].classList.add('completed');
+                if (currentLevel < 5) {
+                    currentLevel++;
+                    startLevel(currentLevel);
+                } else {
+                    showResults();
+                }
+            }
+        }
+        
+        /**
+         * Displays the final results screen.
+         */
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            
+            finalScoreDisplay.textContent = score;
+            if (score > highScore) {
+                highScore = score;
+                try {
+                    localStorage.setItem('quizHighScore', highScore);
+                } catch (e) {
+                    console.error("Could not save high score to localStorage: ", e);
+                }
+            }
+            highScoreDisplay.textContent = highScore;
+            
+            incorrectAnswersList.innerHTML = '';
+            if (incorrectAnswers.length === 0) {
+                incorrectAnswersList.innerHTML = '<li>Congratulations! You answered all questions correctly.</li>';
+            } else {
+                incorrectAnswers.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>Q:</strong> ${item.question}<br>
+                                    <strong>Your Answer:</strong> ${item.yourAnswer}<br>
+                                    <span class="correct-answer"><strong>Correct Answer:</strong> ${item.correctAnswer}</span>`;
+                    incorrectAnswersList.appendChild(li);
+                });
+            }
+        }
+
+        /**
+         * Shows the hint modal after deducting points.
+         */
+        function showHint() {
+            if (score > 5) {
+                score -= 5;
+                showScorePopup('-5', 'incorrect');
+                updateScoreDisplay();
+            }
+            
+            const currentQuestion = levelQuestions[currentQuestionIndex];
+            hintText.textContent = currentQuestion.hint;
+            hintModal.classList.add('show');
+        }
+        
+        /**
+         * Toggles between light and dark themes and saves the preference.
+         */
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            try {
+                localStorage.setItem('quizTheme', isDarkMode ? 'dark' : 'light');
+            } catch (e) {
+                console.error("Could not save theme to localStorage: ", e);
+            }
+        }
+
+        // --- HELPER FUNCTIONS ---
+
+        function updateScoreDisplay() {
+            scoreDisplay.textContent = `Score: ${score}`;
+        }
+        
+        function updateLevelIndicators() {
+            levelDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index + 1 === currentLevel);
+            });
+        }
+
+        function startTimer() {
+            timeLeft = 15;
+            timerBar.style.transition = 'none'; // Reset transition for instant change
+            timerBar.style.width = '100%';
+            // Force reflow to apply the reset width immediately
+            void timerBar.offsetWidth; 
+            
+            timerBar.style.transition = `width ${timeLeft}s linear`;
+            timerBar.style.width = '0%';
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft < 0) {
+                    clearInterval(timer);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+        
+        function handleTimeout() {
+            Array.from(optionsGrid.children).forEach(button => {
+                button.disabled = true;
+                if(button.textContent === levelQuestions[currentQuestionIndex].answer) {
+                    button.classList.add('correct');
+                }
+            });
+            
+            incorrectAnswers.push({
+                question: levelQuestions[currentQuestionIndex].question,
+                yourAnswer: "Time's up!",
+                correctAnswer: levelQuestions[currentQuestionIndex].answer
+            });
+            
+            hintText.textContent = "Time's up!";
+            hintModal.classList.add('show');
+            setTimeout(() => {
+                hintModal.classList.remove('show');
+            }, 1000);
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        function resetState() {
+            clearInterval(timer);
+            nextBtn.classList.add('hidden');
+            optionsGrid.innerHTML = '';
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        function showScorePopup(text, type) {
+            scorePopup.textContent = text;
+            scorePopup.className = 'score-popup show';
+            scorePopup.classList.add(type);
+            setTimeout(() => {
+                scorePopup.classList.remove('show');
+            }, 1500);
+        }
+        
+        function validateQuestion(q) {
+            return q && q.question && Array.isArray(q.options) && q.options.length === 4 && q.answer && q.hint;
+        }
+
+        // --- INITIALIZE ---
+        init();
+    });
+    </script>
+
+</body>
+</html>
+
